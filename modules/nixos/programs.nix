@@ -52,5 +52,9 @@
     hunspell
     hunspellDicts.de_DE
     hunspellDicts.en_US
+
+    ausweisapp
+    nodejs # needed for webstorm
+    jdk17 # needed for intellij
   ];
 }
