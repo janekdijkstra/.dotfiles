@@ -71,6 +71,15 @@
     # '')
   ];
 
+  xdg.desktopEntries.discord-chrome = {
+    name = "Discord PWA";
+    comment = "Discord web app in Google Chrome";
+    exec = "${pkgs.google-chrome}/bin/google-chrome-stable --app=https://discord.com/app";
+    icon = "${../../theme/discord.png}";
+    terminal = false;
+    categories = [ "Network" "InstantMessaging" ];
+  };
+
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
   # plain files is through 'home.file'.
   home.file = {
