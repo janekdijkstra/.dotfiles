@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "anycubic-slicer-next": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794842494,
+        "narHash": "sha256-1Or1dXWcjqxUwidEst89X1rfmOrrbeB5JSdL7SfJjP4=",
+        "ref": "refs/heads/main",
+        "rev": "7a76aa113f24c1112c51f76ca2e0ac609d33562c",
+        "revCount": 14,
+        "type": "git",
+        "url": "https://git.mscloud.uk/martin/anycubic-slicer-next-flake"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://git.mscloud.uk/martin/anycubic-slicer-next-flake"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -38,6 +58,7 @@
     },
     "root": {
       "inputs": {
+        "anycubic-slicer-next": "anycubic-slicer-next",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs"
       }

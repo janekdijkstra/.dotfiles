@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 {
   imports = [
@@ -40,6 +40,12 @@
   };
 
   environment.systemPackages = with pkgs; [
+    (inputs.anycubic-slicer-next.packages.${pkgs.stdenv.hostPlatform.system}.default.override {
+      # The upstream FHS environment omits a library needed by the vendor binary.
+      buildFHSEnv = args: pkgs.buildFHSEnv (args // {
+        targetPkgs = p: args.targetPkgs p ++ [ p.libtiff ];
+      });
+    })
     kitty
     vim
     wget
