@@ -51,6 +51,7 @@
     pkgs.unzip
     pkgs.discord-ptb
     pkgs.google-chrome
+    pkgs.chromium
     pkgs.spotify
 
     # # Adds the 'hello' command to your environment. It prints a friendly
@@ -71,11 +72,20 @@
     # '')
   ];
 
-  xdg.desktopEntries.discord-chrome = {
+  xdg.desktopEntries.discord-chromium = {
     name = "Discord PWA";
-    comment = "Discord web app in Google Chrome";
-    exec = "${pkgs.google-chrome}/bin/google-chrome-stable --app=https://discord.com/app";
+    comment = "Discord web app in Chromium";
+    exec = "${pkgs.chromium}/bin/chromium --app=https://discord.com/app";
     icon = "${../../theme/discord.png}";
+    terminal = false;
+    categories = [ "Network" "InstantMessaging" ];
+  };
+
+  xdg.desktopEntries.whatsapp-chromium = {
+    name = "WhatsApp PWA";
+    comment = "WhatsApp Web in Chromium";
+    exec = "${pkgs.chromium}/bin/chromium --app=https://web.whatsapp.com";
+    icon = "whatsapp";
     terminal = false;
     categories = [ "Network" "InstantMessaging" ];
   };
