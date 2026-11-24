@@ -1,4 +1,4 @@
-```sudo nixos-rebuild switch --flake .#homeWorkstation```
+```sudo nixos-rebuild switch --flake ~/.dotfiles#homeWorkstation```
 
 # Updating
 
