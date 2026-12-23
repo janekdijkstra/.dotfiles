@@ -1,11 +1,11 @@
 # Repository guidance
 
 ## Configuration wiring
-- The sole flake target is `nixosConfigurations.homeWorkstation` (`x86_64-linux`); the machine's hostname is `nixos`, so use the explicit flake target in rebuild commands.
-- `flake.nix` loads `hosts/home-workstation/configuration.nix` and the Home Manager NixOS module. That host config loads `home.nix` for user `janek`; Home Manager changes are applied through the NixOS rebuild, with no standalone `homeConfigurations` output.
+- Flake targets are `nixosConfigurations.homeWorkstation` (hostname `nixos`) and `nixosConfigurations.laptop` (hostname `laptop`); use the explicit flake target in rebuild commands. The commands below use `homeWorkstation`; substitute `laptop` as needed.
+- For each target, `flake.nix` loads `hosts/<host>/configuration.nix` and the Home Manager NixOS module. The host config imports its own `hardware-configuration.nix` and the shared `hosts/common/configuration.nix`, which loads `modules/home-manager/home.nix` for user `janek`; Home Manager changes are applied through the NixOS rebuild, with no standalone `homeConfigurations` output.
 - Modules are activated through explicit imports. In `hosts/home-workstation/home.nix`, the `zsh.nix` and `vscode.nix` imports are commented out; editing those modules alone has no effect.
 - Nixpkgs tracks `nixos-unstable`; Home Manager follows the same nixpkgs input. Keep `system.stateVersion` and `home.stateVersion` at `25.05` during dependency updates unless intentionally migrating state compatibility.
-- `hosts/home-workstation/hardware-configuration.nix` is generated and contains machine-specific disks; put ordinary system changes in `configuration.nix` or imported modules.
+- `hosts/<host>/hardware-configuration.nix` is generated and contains machine-specific disks; put ordinary system changes in `hosts/common/configuration.nix`, the host's `configuration.nix`, or imported modules. The laptop's file is a placeholder that throws until replaced with the generated one.
 
 ## Commands (repository root)
 - Evaluate the system derivation without building: `nix eval --raw .#nixosConfigurations.homeWorkstation.config.system.build.toplevel.drvPath`.
