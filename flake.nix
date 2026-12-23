@@ -17,6 +17,11 @@
       inputs.nixpkgs.follows = "dms/nixpkgs";
     };
 
+    dux-files = {
+      url = "github:duxlabs-dev/dux-files/v2.2.1";
+      inputs.nixpkgs.follows = "dms/nixpkgs";
+    };
+
     dux-search = {
       url = "github:duxlabs-dev/dux-search/v2.2.1";
       inputs.nixpkgs.follows = "dms/nixpkgs";

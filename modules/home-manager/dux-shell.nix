@@ -7,6 +7,7 @@ in
   imports = [
     inputs.dms.homeModules.dank-material-shell
     inputs.dux-calendar.homeModules.dank-calendar
+    inputs.dux-files.homeModules.dux-files
     inputs.dux-search.homeModules.dsearch
   ];
 
@@ -25,6 +26,19 @@ in
     enable = true;
     package = inputs.dux-calendar.packages.${system}.dankcalendar;
     systemd.enable = true;
+  };
+
+  programs.dux-files = {
+    enable = true;
+    package = inputs.dux-files.packages.${system}.dux-files;
+    systemd.enable = true;
+    portal.enable = true;
+  };
+
+  # Open and save dialogs use Dux Files, with GTK as fallback.
+  xdg.portal.config.hyprland = {
+    default = [ "hyprland" "gtk" ];
+    "org.freedesktop.impl.portal.FileChooser" = [ "dfiles" "gtk" ];
   };
 
   # File results in the launcher.

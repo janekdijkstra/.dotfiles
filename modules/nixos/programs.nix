@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 
 {
   imports = [
@@ -33,6 +33,9 @@
   # Dux Calendar stores account logins in the keyring.
   services.gnome.gnome-keyring.enable = true;
 
+  # Open folders in Dux Files.
+  xdg.mime.defaultApplications."inode/directory" = "dev.duxlabs.files.desktop";
+
   # Make HEIC thumbnailers available to Nautilus.
   environment.pathsToLink = [ "share/thumbnailers" ];
 
@@ -54,6 +57,9 @@
     nautilus
     libheif
     libheif.out
+
+    # Installed system-wide for its polkit policy ("Retry as administrator").
+    inputs.dux-files.packages.${pkgs.stdenv.hostPlatform.system}.dux-files
 
     libreoffice
     hunspell

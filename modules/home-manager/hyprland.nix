@@ -40,7 +40,7 @@ in
       # Variables
       mainMod = { _var = "SUPER"; };
       terminal = { _var = "kitty"; };
-      fileManager = { _var = "nautilus"; };
+      fileManager = { _var = "dfiles show"; };
       menu = { _var = "dms ipc call spotlight toggle"; };
 
       # Monitors
@@ -160,6 +160,7 @@ in
         (bind (lua ''mainMod .. " + V"'') ''hl.dsp.window.float({ action = "toggle" })'' null)
         (bind (lua ''mainMod .. " + D"'') "hl.dsp.exec_cmd(menu)" null)
         (bind (lua ''mainMod .. " + SPACE"'') ''hl.dsp.exec_cmd("dms ipc call spotlight toggle")'' null)
+        (bind (lua ''mainMod .. " + F"'') "hl.dsp.exec_cmd(fileManager)" null)
         (bind (lua ''mainMod .. " + C"'') ''hl.dsp.exec_cmd("dcal toggle")'' null)
         (bind (lua ''mainMod .. " + A"'') ''hl.dsp.exec_cmd("dms ipc call control-center toggle")'' null)
         (bind (lua ''mainMod .. " + N"'') ''hl.dsp.exec_cmd("dms ipc call notifications toggle")'' null)
