@@ -18,5 +18,4 @@
 ## Desktop and local prerequisites
 - `modules/home-manager/dux-shell.nix` sets up the Dux desktop as user units: shell (`dms`), calendar (`dcal`), file manager (`dfiles`), and file search (`dsearch`). Shell settings are not managed by Nix. Their inputs are pinned to release tags in `flake.nix`, so `nix flake update` alone does not move them to a newer release; keep the tags in step.
 - The initial wallpaper is the live checkout path `~/.dotfiles/theme/forrest.jpg`, written only if the shell has no session file yet.
-- `modules/home-manager/wofi.nix` is unused; the Dux shell replaces it.
 - WireGuard requires the external `/etc/nixos/wireguard/wg0.conf`; the README documents starting it with `sudo systemctl start wg-quick-wg0.service`.
