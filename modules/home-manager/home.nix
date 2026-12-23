@@ -6,7 +6,7 @@
     ../../modules/home-manager/hyprland.nix
     ../../modules/home-manager/wofi.nix
     ../../modules/home-manager/git.nix
-    ../../modules/home-manager/waybar.nix
+    ../../modules/home-manager/dux-shell.nix
   ];
 
   # Allow unfree packages

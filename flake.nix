@@ -8,6 +8,9 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Uses its own nixpkgs: it needs Go >= 1.27.3, newer than our pinned one.
+    dms.url = "github:duxlabs-dev/dux-shell/v2.2.1";
   };
 
   outputs = { self, nixpkgs, ... }@inputs: {

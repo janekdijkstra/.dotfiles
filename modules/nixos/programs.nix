@@ -25,6 +25,9 @@
   services.gvfs.enable = true;
   services.udisks2.enable = true;
 
+  # Battery status for the Dux shell bar.
+  services.upower.enable = true;
+
   # Make HEIC thumbnailers available to Nautilus.
   environment.pathsToLink = [ "share/thumbnailers" ];
 
@@ -33,7 +36,6 @@
       enable = true;
       xwayland.enable = true;
     };
-    waybar.enable = true;
     thunderbird.enable = true;
     firefox.enable = true;
     direnv.enable = true;
