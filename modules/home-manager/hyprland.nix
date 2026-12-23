@@ -20,7 +20,6 @@ in
   };
 
   home.packages = with pkgs; [
-    hyprpaper
     fira-code
     fira-code-symbols
     font-awesome
@@ -31,22 +30,7 @@ in
     noto-fonts
     noto-fonts-color-emoji
     proggyfonts
-    quickshell
   ];
-
-  services.hyprpaper = {
-    enable = true;
-    settings = {
-      splash = false;
-
-      wallpaper = [
-        {
-          monitor = "";
-          path = "~/.dotfiles/theme/forrest.jpg";
-        }
-      ];
-    };
-  };
 
   wayland.windowManager.hyprland = {
     enable = true;
@@ -56,8 +40,8 @@ in
       # Variables
       mainMod = { _var = "SUPER"; };
       terminal = { _var = "kitty"; };
-      fileManager = { _var = "nautilus"; };
-      menu = { _var = "pkill wofi || wofi"; };
+      fileManager = { _var = "dfiles show"; };
+      menu = { _var = "dms ipc call spotlight toggle"; };
 
       # Monitors
       monitor = [
@@ -175,6 +159,18 @@ in
         (bind (lua ''mainMod .. " + M"'') "hl.dsp.exit()" null)
         (bind (lua ''mainMod .. " + V"'') ''hl.dsp.window.float({ action = "toggle" })'' null)
         (bind (lua ''mainMod .. " + D"'') "hl.dsp.exec_cmd(menu)" null)
+        (bind (lua ''mainMod .. " + SPACE"'') ''hl.dsp.exec_cmd("dms ipc call spotlight toggle")'' null)
+        (bind (lua ''mainMod .. " + F"'') "hl.dsp.exec_cmd(fileManager)" null)
+        (bind (lua ''mainMod .. " + C"'') ''hl.dsp.exec_cmd("dcal toggle")'' null)
+        (bind (lua ''mainMod .. " + A"'') ''hl.dsp.exec_cmd("dms ipc call control-center toggle")'' null)
+        (bind (lua ''mainMod .. " + N"'') ''hl.dsp.exec_cmd("dms ipc call notifications toggle")'' null)
+        (bind (lua ''mainMod .. " + X"'') ''hl.dsp.exec_cmd("dms ipc call powermenu toggle")'' null)
+        (bind (lua ''mainMod .. " + Y"'') ''hl.dsp.exec_cmd("dms ipc call dash toggle wallpaper")'' null)
+        (bind (lua ''mainMod .. " + COMMA"'') ''hl.dsp.exec_cmd("dms ipc call settings focusOrToggle")'' null)
+        (bind (lua ''mainMod .. " + TAB"'') ''hl.dsp.exec_cmd("dms ipc call hypr toggleOverview")'' null)
+        (bind (lua ''mainMod .. " + SHIFT + V"'') ''hl.dsp.exec_cmd("dms ipc call clipboard toggle")'' null)
+        (bind (lua ''mainMod .. " + ALT + L"'') ''hl.dsp.exec_cmd("dms ipc call lock lock")'' null)
+        (bind "Print" ''hl.dsp.exec_cmd("dms screenshot")'' null)
         (bind (lua ''mainMod .. " + O"'') ''hl.dsp.exec_cmd("1password --quick-access")'' null)
         (bind (lua ''mainMod .. " + P"'') "hl.dsp.window.pseudo()" null)
         (bind (lua ''mainMod .. " + E"'') ''hl.dsp.layout("togglesplit")'' null)
@@ -212,12 +208,12 @@ in
         (bind "XF86AudioLowerVolume" ''hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-")'' { locked = true; repeating = true; })
         (bind "XF86AudioMute" ''hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle")'' { locked = true; repeating = true; })
         (bind "XF86AudioMicMute" ''hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle")'' { locked = true; repeating = true; })
-        (bind "XF86MonBrightnessUp" ''hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+")'' { locked = true; repeating = true; })
-        (bind "XF86MonBrightnessDown" ''hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-")'' { locked = true; repeating = true; })
-        (bind "XF86AudioNext" ''hl.dsp.exec_cmd("playerctl next")'' { locked = true; })
-        (bind "XF86AudioPause" ''hl.dsp.exec_cmd("playerctl play-pause")'' { locked = true; })
-        (bind "XF86AudioPlay" ''hl.dsp.exec_cmd("playerctl play-pause")'' { locked = true; })
-        (bind "XF86AudioPrev" ''hl.dsp.exec_cmd("playerctl previous")'' { locked = true; })
+        (bind "XF86MonBrightnessUp" ''hl.dsp.exec_cmd([[dms ipc call brightness increment 5 ""]])'' { locked = true; repeating = true; })
+        (bind "XF86MonBrightnessDown" ''hl.dsp.exec_cmd([[dms ipc call brightness decrement 5 ""]])'' { locked = true; repeating = true; })
+        (bind "XF86AudioNext" ''hl.dsp.exec_cmd("dms ipc call mpris next")'' { locked = true; })
+        (bind "XF86AudioPause" ''hl.dsp.exec_cmd("dms ipc call mpris playPause")'' { locked = true; })
+        (bind "XF86AudioPlay" ''hl.dsp.exec_cmd("dms ipc call mpris playPause")'' { locked = true; })
+        (bind "XF86AudioPrev" ''hl.dsp.exec_cmd("dms ipc call mpris previous")'' { locked = true; })
       ];
 
       # Autostart
@@ -227,7 +223,6 @@ in
           (lua ''
             function()
               hl.exec_cmd("1password --silent")
-              hl.exec_cmd("/home/janek/.dotfiles/theme/start.sh")
             end
           '')
         ];

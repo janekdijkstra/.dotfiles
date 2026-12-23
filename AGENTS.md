@@ -16,6 +16,6 @@
 - New files referenced by Nix must be Git-tracked for the Git-backed flake to include them.
 
 ## Desktop and local prerequisites
-- `modules/home-manager/hyprland.nix` loads the wallpaper from `~/.dotfiles/theme/forrest.jpg` and executes `/home/janek/.dotfiles/theme/start.sh`. These are live checkout paths, not Home Manager-installed assets; moving the checkout requires updating them.
-- `theme/start.sh` launches the Quickshell/PipeWire volume OSD in `theme/volume.qml`. Run `bash theme/start.sh` in the desktop session to exercise it; shell syntax alone can be checked with `bash -n theme/start.sh`.
+- `modules/home-manager/dux-shell.nix` sets up the Dux desktop as user units: shell (`dms`), calendar (`dcal`), file manager (`dfiles`), and file search (`dsearch`). Shell settings are not managed by Nix. Their inputs are pinned to release tags in `flake.nix`, so `nix flake update` alone does not move them to a newer release; keep the tags in step.
+- The initial wallpaper is the live checkout path `~/.dotfiles/theme/forrest.jpg`, written only if the shell has no session file yet.
 - WireGuard requires the external `/etc/nixos/wireguard/wg0.conf`; the README documents starting it with `sudo systemctl start wg-quick-wg0.service`.
