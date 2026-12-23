@@ -25,8 +25,13 @@
   services.gvfs.enable = true;
   services.udisks2.enable = true;
 
-  # Battery status for the Dux shell bar.
+  # Battery, power profiles, and user info for the Dux shell.
   services.upower.enable = true;
+  services.power-profiles-daemon.enable = true;
+  services.accounts-daemon.enable = true;
+
+  # Dux Calendar stores account logins in the keyring.
+  services.gnome.gnome-keyring.enable = true;
 
   # Make HEIC thumbnailers available to Nautilus.
   environment.pathsToLink = [ "share/thumbnailers" ];
