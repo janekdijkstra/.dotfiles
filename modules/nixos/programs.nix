@@ -40,6 +40,7 @@
   };
 
   environment.systemPackages = with pkgs; [
+    inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.default
     (inputs.anycubic-slicer-next.packages.${pkgs.stdenv.hostPlatform.system}.default.override {
       # The upstream FHS environment omits a library needed by the vendor binary.
       buildFHSEnv = args: pkgs.buildFHSEnv (args // {
@@ -60,6 +61,8 @@
     hunspellDicts.en_US
 
     ausweisapp
+    claude-code
+    gh
     nodejs # needed for webstorm
     jdk17 # needed for intellij
   ];
