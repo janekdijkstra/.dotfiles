@@ -1,11 +1,11 @@
 # Repository guidance
 
 ## Configuration wiring
-- The sole flake target is `nixosConfigurations.homeWorkstation` (`x86_64-linux`); the machine's hostname is `nixos`, so use the explicit flake target in rebuild commands.
-- `flake.nix` loads `hosts/home-workstation/configuration.nix` and the Home Manager NixOS module. That host config loads `home.nix` for user `janek`; Home Manager changes are applied through the NixOS rebuild, with no standalone `homeConfigurations` output.
+- Flake targets are `nixosConfigurations.homeWorkstation` (hostname `nixos`) and `nixosConfigurations.laptop` (hostname `laptop`); use the explicit flake target in rebuild commands. The commands below use `homeWorkstation`; substitute `laptop` as needed.
+- For each target, `flake.nix` loads `hosts/<host>/configuration.nix` and the Home Manager NixOS module. The host config imports its own `hardware-configuration.nix` and the shared `hosts/common/configuration.nix`, which loads `modules/home-manager/home.nix` for user `janek`; Home Manager changes are applied through the NixOS rebuild, with no standalone `homeConfigurations` output.
 - Modules are activated through explicit imports. In `hosts/home-workstation/home.nix`, the `zsh.nix` and `vscode.nix` imports are commented out; editing those modules alone has no effect.
 - Nixpkgs tracks `nixos-unstable`; Home Manager follows the same nixpkgs input. Keep `system.stateVersion` and `home.stateVersion` at `25.05` during dependency updates unless intentionally migrating state compatibility.
-- `hosts/home-workstation/hardware-configuration.nix` is generated and contains machine-specific disks; put ordinary system changes in `configuration.nix` or imported modules.
+- `hosts/<host>/hardware-configuration.nix` is generated and contains machine-specific disks; put ordinary system changes in `hosts/common/configuration.nix`, the host's `configuration.nix`, or imported modules. The laptop's file is a placeholder that throws until replaced with the generated one.
 
 ## Commands (repository root)
 - Evaluate the system derivation without building: `nix eval --raw .#nixosConfigurations.homeWorkstation.config.system.build.toplevel.drvPath`.
@@ -16,6 +16,6 @@
 - New files referenced by Nix must be Git-tracked for the Git-backed flake to include them.
 
 ## Desktop and local prerequisites
-- `modules/home-manager/hyprland.nix` loads the wallpaper from `~/.dotfiles/theme/forrest.jpg` and executes `/home/janek/.dotfiles/theme/start.sh`. These are live checkout paths, not Home Manager-installed assets; moving the checkout requires updating them.
-- `theme/start.sh` launches the Quickshell/PipeWire volume OSD in `theme/volume.qml`. Run `bash theme/start.sh` in the desktop session to exercise it; shell syntax alone can be checked with `bash -n theme/start.sh`.
+- `modules/home-manager/dux-shell.nix` sets up the Dux desktop as user units: shell (`dms`), calendar (`dcal`), file manager (`dfiles`), and file search (`dsearch`). Shell settings are not managed by Nix. Their inputs are pinned to release tags in `flake.nix`, so `nix flake update` alone does not move them to a newer release; keep the tags in step.
+- The initial wallpaper is the live checkout path `~/.dotfiles/theme/forrest.jpg`, written only if the shell has no session file yet.
 - WireGuard requires the external `/etc/nixos/wireguard/wg0.conf`; the README documents starting it with `sudo systemctl start wg-quick-wg0.service`.
