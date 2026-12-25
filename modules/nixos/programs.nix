@@ -76,6 +76,7 @@
     ausweisapp
     claude-code
     gh
+    numbat
     nodejs # needed for webstorm
     jdk17 # needed for intellij
   ];
