@@ -9,6 +9,7 @@
     ../../modules/nixos/bluetooth.nix
     ../../modules/nixos/programs.nix
     ../../modules/nixos/foolsparadise-root.nix
+    ../../modules/nixos/syncthing.nix
   ];
 
   # Bootloader.
