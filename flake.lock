@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794842494,
-        "narHash": "sha256-1Or1dXWcjqxUwidEst89X1rfmOrrbeB5JSdL7SfJjP4=",
+        "lastModified": 1797072805,
+        "narHash": "sha256-J5rue6NcZCKjJco35uOBvQQvwp0zPrLk5QZVHdYkr2I=",
         "ref": "refs/heads/main",
-        "rev": "7a76aa113f24c1112c51f76ca2e0ac609d33562c",
-        "revCount": 14,
+        "rev": "25dae5afe35743e51502c8fb511c73f1bc5d4e03",
+        "revCount": 17,
         "type": "git",
         "url": "https://git.mscloud.uk/martin/anycubic-slicer-next-flake"
       },
@@ -38,54 +38,6 @@
         "owner": "poeck",
         "repo": "claude-desktop-nix-flake",
         "type": "github"
-      }
-    },
-    "home-manager": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1791306979,
-        "narHash": "sha256-KuLePuhwJM9NLt/gTLHzXaOoSZKGoB3m7NfXjiQ98HY=",
-        "owner": "nix-community",
-        "repo": "home-manager",
-        "rev": "fae6e9e42c3b762ab47635cddcfaf6f52374a61b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "home-manager",
-        "type": "github"
-      }
-    },
-    "nixpkgs": {
-      "locked": {
-        "lastModified": 1792773339,
-        "narHash": "sha256-rZLrzrC6i+jnTAlvPZHogKDulY7WWDEv9hJeHieO7Zw=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "3ec636362e1816bc2f0888fa0fa2c69f1bc9e504",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "root": {
-      "inputs": {
-        "anycubic-slicer-next": "anycubic-slicer-next",
-        "claude-desktop": "claude-desktop",
-        "home-manager": "home-manager",
-        "nixpkgs": "nixpkgs_2",
-        "dms": "dms",
-        "dux-calendar": "dux-calendar",
-        "dux-files": "dux-files",
-        "dux-search": "dux-search"
       }
     },
     "dank-qml-common": {
@@ -307,13 +259,33 @@
         "type": "github"
       }
     },
-    "nixpkgs_2": {
+    "home-manager": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
       "locked": {
-        "lastModified": 1791260994,
-        "narHash": "sha256-Miqqk/ammqnTUxaoCyvtwoPeLbI1ksFyLxi/CazZpWY=",
+        "lastModified": 1798411770,
+        "narHash": "sha256-Fq6dx5k1qIfEomYQ8AI6b6bGb654LTu9h2vHEw7RZeE=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "3162f22b2dec3fb49ae04d8b03f50a3cc251f086",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1792773339,
+        "narHash": "sha256-rZLrzrC6i+jnTAlvPZHogKDulY7WWDEv9hJeHieO7Zw=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "151fa4e8ddfdd8dd25d945ad94ed54a13de9f6e4",
+        "rev": "3ec636362e1816bc2f0888fa0fa2c69f1bc9e504",
         "type": "github"
       },
       "original": {
@@ -321,6 +293,34 @@
         "ref": "nixos-unstable",
         "repo": "nixpkgs",
         "type": "github"
+      }
+    },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1798271609,
+        "narHash": "sha256-RyqXT19cGiIB62mtaHsO+FqelbvC+LbF0q211xQyCxY=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "08188e72276848880a783b2a36619fe3766f3173",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "anycubic-slicer-next": "anycubic-slicer-next",
+        "claude-desktop": "claude-desktop",
+        "dms": "dms",
+        "dux-calendar": "dux-calendar",
+        "dux-files": "dux-files",
+        "dux-search": "dux-search",
+        "home-manager": "home-manager",
+        "nixpkgs": "nixpkgs_2"
       }
     }
   },
